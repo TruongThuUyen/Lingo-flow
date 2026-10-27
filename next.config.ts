@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  async rewrites() {
+    // Serve the dashboard at "/" while keeping the URL as "/"
+    return {
+      beforeFiles: [{ source: "/", destination: "/dashboard" }],
+    };
+  },
   turbopack: {
     rules: {
       "*.css": {
