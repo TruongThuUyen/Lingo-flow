@@ -1,0 +1,152 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { ArrowRightIcon } from "@/app/_components/icons";
+import { ROUTES } from "@/routes";
+import {
+  DAILY_GOAL_OPTIONS,
+  GOAL_OPTIONS,
+  LEVEL_OPTIONS,
+  TOTAL_ONBOARDING_STEPS,
+} from "../_data/onboarding";
+import type { DailyGoalId, EnglishLevelId, LearningGoalId } from "../_data/onboarding";
+import { ChoiceCard } from "./choice-card";
+import { FormSection } from "./form-section";
+import { SegmentedOption } from "./segmented-option";
+import { StepHeader } from "./step-header";
+
+type OnboardingAnswers = {
+  goal: LearningGoalId | null;
+  level: EnglishLevelId | null;
+  dailyGoal: DailyGoalId | null;
+};
+
+const EMPTY_ANSWERS: OnboardingAnswers = {
+  goal: null,
+  level: null,
+  dailyGoal: null,
+};
+
+export function OnboardingForm() {
+  const router = useRouter();
+  const [answers, setAnswers] = useState<OnboardingAnswers>(EMPTY_ANSWERS);
+
+  const isComplete =
+    answers.goal !== null && answers.level !== null && answers.dailyGoal !== null;
+
+  function updateAnswer<Key extends keyof OnboardingAnswers>(
+    key: Key,
+    value: OnboardingAnswers[Key],
+  ) {
+    setAnswers((current) => ({ ...current, [key]: value }));
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!isComplete) return;
+    router.push(ROUTES.ONBOARDING_ASSESSMENT);
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="overflow-hidden rounded-xl border border-border bg-surface shadow-card"
+    >
+      <StepHeader
+        step={1}
+        totalSteps={TOTAL_ONBOARDING_STEPS}
+        title="Let's personalize your learning"
+        description="Tell us a little about your goals, so we can create a learning plan that fits you."
+      />
+
+      <FormSection>
+        <fieldset className="min-w-0">
+          <legend className="text-[17px] font-semibold text-text">
+            1. What is your main learning goal?
+          </legend>
+          <p className="mt-3 text-[15px] text-text-secondary">
+            Choose the area you want to improve most.
+          </p>
+
+          <div className="mt-5 space-y-3">
+            {GOAL_OPTIONS.map((option) => (
+              <ChoiceCard
+                key={option.id}
+                name="goal"
+                value={option.id}
+                title={option.title}
+                description={option.description}
+                icon={option.icon}
+                checked={answers.goal === option.id}
+                onSelect={() => updateAnswer("goal", option.id)}
+              />
+            ))}
+          </div>
+        </fieldset>
+      </FormSection>
+
+      <FormSection>
+        <fieldset className="min-w-0">
+          <legend className="text-[17px] font-semibold text-text">
+            2. How would you describe your English level?
+          </legend>
+          <p className="mt-3 text-[15px] text-text-secondary">
+            Choose your current level. We&apos;ll assess your skills in the next step.
+          </p>
+
+          <div className="mt-5 space-y-3">
+            {LEVEL_OPTIONS.map((option) => (
+              <ChoiceCard
+                key={option.id}
+                name="level"
+                value={option.id}
+                title={option.title}
+                description={option.description}
+                showRadioDot
+                checked={answers.level === option.id}
+                onSelect={() => updateAnswer("level", option.id)}
+              />
+            ))}
+          </div>
+        </fieldset>
+      </FormSection>
+
+      <FormSection>
+        <fieldset className="min-w-0">
+          <legend className="text-[17px] font-semibold text-text">
+            3. How much time can you study each day?
+          </legend>
+          <p className="mt-3 text-[15px] text-text-secondary">Choose a realistic daily goal.</p>
+
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {DAILY_GOAL_OPTIONS.map((option) => (
+              <SegmentedOption
+                key={option.id}
+                name="dailyGoal"
+                value={option.id}
+                label={option.label}
+                checked={answers.dailyGoal === option.id}
+                onSelect={() => updateAnswer("dailyGoal", option.id)}
+              />
+            ))}
+          </div>
+        </fieldset>
+
+        <button
+          type="submit"
+          disabled={!isComplete}
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-[15px] font-semibold text-white shadow-primary transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-primary/40 disabled:shadow-none"
+        >
+          Continue to Assessment
+          <ArrowRightIcon />
+        </button>
+
+        <p className="mt-3 text-center text-[13px] text-text-secondary">
+          Demo only · Selections are not saved yet.
+        </p>
+      </FormSection>
+    </form>
+  );
+}

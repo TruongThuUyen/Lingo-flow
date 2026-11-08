@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -8,16 +8,26 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   async rewrites() {
-    // Serve the dashboard at "/" while keeping the URL as "/"
-    return {
-      beforeFiles: [{ source: "/", destination: "/dashboard" }],
-    };
+    const apiUrl = process.env.API_URL;
+
+    if (!apiUrl) {
+      return [];
+    }
+
+    const backendOrigin = apiUrl.replace(/\/+$/, '');
+
+    return [
+      {
+        source: '/api/:path*',
+        destination: `${backendOrigin}/api/:path*`,
+      },
+    ];
   },
   turbopack: {
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+      '*.css': {
+        loaders: ['@tailwindcss/turbopack'],
+        as: '*.css',
       },
     },
   },

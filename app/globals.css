@@ -1,14 +1,62 @@
 @import 'tailwindcss';
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafafc;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f6;
+  --surface-subtle: #fafafc;
+
+  --primary: #7657e8;
+  --primary-light: #f0ecff;
+  --primary-hover: #6a4bdc;
+
+  --success: #16a34a;
+  --success-light: #dcfce7;
+  --info: #2563eb;
+  --info-light: #dbeafe;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+
+  --text: #18181b;
+  --text-secondary: #71717a;
+  --text-tertiary: #a1a1aa;
+  --icon-muted: #52525b;
+
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
 }
 
 @theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-subtle: var(--surface-subtle);
+
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-hover: var(--primary-hover);
+
+  --color-success: var(--success);
+  --color-success-light: var(--success-light);
+  --color-info: var(--info);
+  --color-info-light: var(--info-light);
+  --color-danger: var(--danger);
+  --color-danger-light: var(--danger-light);
+
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-icon-muted: var(--icon-muted);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --shadow-card: 0 18px 40px -28px rgb(24 24 27 / 0.35);
+  --shadow-primary: 0 10px 24px -10px rgb(118 87 232 / 0.9);
+  --shadow-float: 0 6px 16px -10px rgb(24 24 27 / 0.5);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,5 +69,4 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  /* font-family: Arial, Helvetica, sans-serif; */
 }
