@@ -55,6 +55,12 @@ export default function LandingPage() {
             <a href="#about" className="transition-colors hover:text-text">
               About
             </a>
+            <Link
+              href={ROUTES.LOGIN}
+              className="rounded-xl border border-border bg-surface px-4 py-2 text-[14px] font-semibold text-text transition-colors hover:border-border-strong"
+            >
+              Sign in
+            </Link>
           </nav>
         </div>
       </header>
@@ -93,7 +99,7 @@ export default function LandingPage() {
 
             <div
               id="features"
-              className="mx-auto mt-12 w-full max-w-[452px] scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-surface text-left shadow-card sm:mt-14"
+              className="mx-auto mt-12 w-full max-w-113 scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-surface text-left shadow-card sm:mt-14"
             >
               <FeatureRow
                 icon={<WritingIcon />}

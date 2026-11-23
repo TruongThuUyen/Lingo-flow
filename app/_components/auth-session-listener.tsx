@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import { logoutAction } from '@/app/_actions/auth';
 import { ROUTES } from '@/routes';
 import { AUTH_UNAUTHORIZED_EVENT } from '@/utils/auth_events';
 
 export default function AuthSessionListener() {
-  const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -16,13 +16,14 @@ export default function AuthSessionListener() {
       }
 
       const next = `${pathname}${window.location.search}`;
-      router.replace(`${ROUTES.LOGIN}?next=${encodeURIComponent(next)}`);
+      logoutAction(next);
     };
 
     window.addEventListener(AUTH_UNAUTHORIZED_EVENT, handleUnauthorized);
 
     return () => window.removeEventListener(AUTH_UNAUTHORIZED_EVENT, handleUnauthorized);
-  }, [pathname, router]);
+  }, [pathname]);
 
   return null;
 }
+

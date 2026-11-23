@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function AssessmentPage() {
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <div className="flex flex-1 flex-col bg-background">
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-8 sm:py-14">
         <AssessmentQuiz />
 

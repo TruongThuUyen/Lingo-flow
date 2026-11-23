@@ -150,3 +150,58 @@ export function XIcon({ className }: IconProps) {
     </OutlineIcon>
   );
 }
+
+export function MailIcon({ className }: IconProps) {
+  return (
+    <OutlineIcon className={className}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3.5 7.5 8.5 6 8.5-6" />
+    </OutlineIcon>
+  );
+}
+
+export function LockIcon({ className }: IconProps) {
+  return (
+    <OutlineIcon className={className}>
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+    </OutlineIcon>
+  );
+}
+
+export function UserIcon({ className }: IconProps) {
+  return (
+    <OutlineIcon className={className}>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+    </OutlineIcon>
+  );
+}
+
+export function EyeIcon({ className }: IconProps) {
+  return (
+    <OutlineIcon className={className}>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="3" />
+    </OutlineIcon>
+  );
+}
+
+export function EyeOffIcon({ className }: IconProps) {
+  return (
+    <OutlineIcon className={className}>
+      <path d="M3 3l18 18" />
+      <path d="M10.6 6.1A9.9 9.9 0 0 1 12 6c6 0 9.5 6 9.5 6a17.4 17.4 0 0 1-2.6 3.4M6.4 8.2A17.2 17.2 0 0 0 2.5 12S6 18 12 18a9.4 9.4 0 0 0 3.1-.5" />
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+    </OutlineIcon>
+  );
+}
+
+export function AlertIcon({ className }: IconProps) {
+  return (
+    <OutlineIcon className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7.8v4.7M12 16.1v.1" />
+    </OutlineIcon>
+  );
+}
