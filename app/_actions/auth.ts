@@ -1,9 +1,9 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { loginRequest, logoutRequest, pickAuthToken, registerRequest } from '@/api/auth.server';
+import { getCurrentUser, loginRequest, pickAuthToken, registerRequest } from '@/api/auth.server';
 import { ROUTES } from '@/routes';
-import { clearAuthTokenCookie, getAuthToken, setAuthTokenCookie } from '@/utils/auth_cookie';
+import { clearAuthTokenCookie, setAuthTokenCookie } from '@/utils/auth_cookie';
 import { getSafeRedirectPath } from '@/utils/redirects';
 import { loginSchema, registerSchema } from '@/validations/auth';
 
@@ -44,6 +44,7 @@ export async function loginAction(input: {
   }
 
   const result = await loginRequest(parsed.data);
+
   if (!result.ok) {
     return { error: toErrorMessage(result.status, result.message, LOGIN_FALLBACK) };
   }
@@ -86,16 +87,13 @@ export async function registerAction(input: {
 }
 
 export async function logoutAction(next?: string): Promise<void> {
-  const token = await getAuthToken();
-
-  // Revoke server-side first so a copied token stops working; failures must not block logout.
-  if (token) {
-    await logoutRequest(token);
-  }
-
   await clearAuthTokenCookie();
 
   const target = getSafeRedirectPath(next, '');
 
   redirect(target ? `${ROUTES.LOGIN}?next=${encodeURIComponent(target)}` : ROUTES.LOGIN);
 }
+
+export const getCurrentUserAction = async (userId?: string | null) => {
+  return await getCurrentUser(userId);
+};

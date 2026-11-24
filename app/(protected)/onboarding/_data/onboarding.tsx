@@ -1,14 +1,11 @@
-import type { ReactNode } from "react";
 import {
   BriefcaseIcon,
   ConversationIcon,
   GraduationCapIcon,
   PencilIcon,
 } from "@/app/_components/icons";
-
-export type LearningGoalId = "work" | "conversation" | "writing" | "exam";
-export type EnglishLevelId = "beginner" | "intermediate" | "advanced";
-export type DailyGoalId = "5" | "10" | "15" | "20";
+import { DailyGoal, EnglishLevel, LearningGoal } from "@/type/user-learning";
+import type { ReactNode } from "react";
 
 export type ChoiceOption<TId extends string> = {
   id: TId;
@@ -16,12 +13,12 @@ export type ChoiceOption<TId extends string> = {
   description: string;
 };
 
-export type GoalOption = ChoiceOption<LearningGoalId> & {
+export type GoalOption = ChoiceOption<LearningGoal> & {
   icon: ReactNode;
 };
 
 export type DailyGoalOption = {
-  id: DailyGoalId;
+  id: DailyGoal;
   label: string;
 };
 
@@ -54,7 +51,7 @@ export const GOAL_OPTIONS: readonly GoalOption[] = [
   },
 ];
 
-export const LEVEL_OPTIONS: readonly ChoiceOption<EnglishLevelId>[] = [
+export const LEVEL_OPTIONS: readonly ChoiceOption<EnglishLevel>[] = [
   {
     id: "beginner",
     title: "Beginner",
@@ -73,8 +70,8 @@ export const LEVEL_OPTIONS: readonly ChoiceOption<EnglishLevelId>[] = [
 ];
 
 export const DAILY_GOAL_OPTIONS: readonly DailyGoalOption[] = [
-  { id: "5", label: "5 min" },
-  { id: "10", label: "10 min" },
-  { id: "15", label: "15 min" },
-  { id: "20", label: "20 min" },
+  { id: 5, label: "5 min" },
+  { id: 10, label: "10 min" },
+  { id: 15, label: "15 min" },
+  { id: 20, label: "20 min" },
 ];

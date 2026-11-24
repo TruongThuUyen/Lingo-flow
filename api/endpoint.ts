@@ -3,7 +3,7 @@ const END_POINT = {
     LOGIN: '/users/login',
     REGISTER: '/users/register',
     LOGOUT: '/users/logout',
-    PROFILE: '/users/profile',
+    PROFILE: '/users/profile/:id',
   },
 };
 

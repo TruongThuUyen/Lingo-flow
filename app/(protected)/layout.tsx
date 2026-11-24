@@ -1,12 +1,12 @@
-import { Suspense } from 'react';
-import Link from 'next/link';
-import { getCurrentUser } from '@/api/auth.server';
 import { LogoutButton } from '@/app/_components/auth/logout-button';
+import { ToastProvider } from '@/app/_components/notify/ToastProvider';
 import { ROUTES } from '@/routes';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { getCurrentUserAction } from '../_actions/auth';
 
 async function UserBadge() {
-  const user = await getCurrentUser();
-
+  const user = await getCurrentUserAction();
   if (!user) {
     return null;
   }
@@ -36,10 +36,11 @@ async function UserBadge() {
 export default function ProtectedLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col bg-background">
+      <ToastProvider />
       <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
           <Link
-            href={ROUTES.HOME}
+            href={ROUTES.DASHBOARD}
             className="text-[15px] font-semibold tracking-tight text-text transition-colors hover:text-primary"
           >
             LingoLoop

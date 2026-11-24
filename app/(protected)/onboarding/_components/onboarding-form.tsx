@@ -1,26 +1,27 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import type { FormEvent } from "react";
 import { ArrowRightIcon } from "@/app/_components/icons";
 import { ROUTES } from "@/routes";
+import { DailyGoal, EnglishLevel, LearningGoal } from "@/type/user-learning";
+import { useRouter } from "next/navigation";
+import type { FormEvent } from "react";
+import { useState } from "react";
 import {
   DAILY_GOAL_OPTIONS,
   GOAL_OPTIONS,
   LEVEL_OPTIONS,
   TOTAL_ONBOARDING_STEPS,
 } from "../_data/onboarding";
-import type { DailyGoalId, EnglishLevelId, LearningGoalId } from "../_data/onboarding";
 import { ChoiceCard } from "./choice-card";
 import { FormSection } from "./form-section";
 import { SegmentedOption } from "./segmented-option";
 import { StepHeader } from "./step-header";
+import { useLearningProfileStore } from "@/storage/learning-profile-storage";
 
 type OnboardingAnswers = {
-  goal: LearningGoalId | null;
-  level: EnglishLevelId | null;
-  dailyGoal: DailyGoalId | null;
+  goal: LearningGoal | null;
+  level: EnglishLevel | null;
+  dailyGoal: DailyGoal | null;
 };
 
 const EMPTY_ANSWERS: OnboardingAnswers = {
@@ -46,6 +47,13 @@ export function OnboardingForm() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!isComplete) return;
+    useLearningProfileStore.setState({
+      userPath: {
+        learningGoal: answers.goal!,
+        englishLevel: answers.level!,
+        dailyGoalMinutes: answers.dailyGoal!,
+      }
+    });
     router.push(ROUTES.ONBOARDING_ASSESSMENT);
   }
 
@@ -125,7 +133,7 @@ export function OnboardingForm() {
               <SegmentedOption
                 key={option.id}
                 name="dailyGoal"
-                value={option.id}
+                value={String(option.id)}
                 label={option.label}
                 checked={answers.dailyGoal === option.id}
                 onSelect={() => updateAnswer("dailyGoal", option.id)}

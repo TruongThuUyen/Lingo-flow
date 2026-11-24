@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description: 'Sign in to your LingoLoop account and continue improving your English.',
 };
 
+// Reads searchParams at request time, so this route is allowed to block instead of prerendering.
 export const instant = false;
 
 type LoginPageProps = PageProps<'/login'>;

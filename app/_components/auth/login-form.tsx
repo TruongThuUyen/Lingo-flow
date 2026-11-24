@@ -34,8 +34,6 @@ export function LoginForm({ registered = false, next }: LoginFormProps) {
     setFormError(null);
     setNotice(null);
 
-    // The action stores the token in an HttpOnly cookie and redirects on success,
-    // so it only returns when the credentials were rejected.
     const result = await loginAction({ ...values, next });
 
     if (result?.error) {

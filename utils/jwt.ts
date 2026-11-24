@@ -55,5 +55,37 @@ export function inspectSessionToken(
   return timingSafeEqual(expected, actual) ? 'valid' : 'invalid';
 }
 
+/** Reads the claims without verifying them; callers must check `inspectSessionToken` first. */
+export function decodeTokenPayload(token: string): Record<string, unknown> | null {
+  const part = token.split('.')[1];
+
+  if (!part) {
+    return null;
+  }
+
+  const payload = parseJson(part);
+
+  return payload && typeof payload === 'object' ? (payload as Record<string, unknown>) : null;
+}
+
+/** The user id carried by the token, so the profile can be fetched without storing it. */
+export function getUserIdFromToken(token: string): string | null {
+  const payload = decodeTokenPayload(token);
+
+  if (!payload) {
+    return null;
+  }
+
+  for (const key of ['sub', 'userId', 'id']) {
+    const value = payload[key];
+
+    if (typeof value === 'string' && value) {
+      return value;
+    }
+  }
+
+  return null;
+}
+
 export const isSessionUsable = (status: SessionStatus) =>
   status === 'valid' || status === 'unsigned';
