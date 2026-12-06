@@ -34,5 +34,10 @@ export type UserProfile = AuthUser & {
 
 export type UserLearningPath = Pick<
   UserLearningProfile,
+  'userId' | 'learningGoal' | 'englishLevel' | 'dailyGoalMinutes'
+>;
+
+export type UserLearningPathInput = Pick<
+  UserLearningProfile,
   'learningGoal' | 'englishLevel' | 'dailyGoalMinutes'
 >;

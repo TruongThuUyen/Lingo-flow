@@ -17,6 +17,13 @@ import { FormSection } from "./form-section";
 import { SegmentedOption } from "./segmented-option";
 import { StepHeader } from "./step-header";
 import { useLearningProfileStore } from "@/storage/learning-profile-storage";
+import { addLearningPath } from "@/app/_actions/learning";
+import { notification } from "@/app/_components/notify/useNotify";
+import { SERVER_ERROR_MESSAGES } from "../_data/error_message";
+
+type OnboardingFormProps = {
+  userId: string;
+};
 
 type OnboardingAnswers = {
   goal: LearningGoal | null;
@@ -30,9 +37,10 @@ const EMPTY_ANSWERS: OnboardingAnswers = {
   dailyGoal: null,
 };
 
-export function OnboardingForm() {
+export function OnboardingForm({ userId }: OnboardingFormProps) {
   const router = useRouter();
   const [answers, setAnswers] = useState<OnboardingAnswers>(EMPTY_ANSWERS);
+  const [loading, setLoading] = useState(false);
 
   const isComplete =
     answers.goal !== null && answers.level !== null && answers.dailyGoal !== null;
@@ -44,18 +52,39 @@ export function OnboardingForm() {
     setAnswers((current) => ({ ...current, [key]: value }));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!isComplete) return;
-    useLearningProfileStore.setState({
-      userPath: {
+    if (!isComplete || loading) return;
+
+    setLoading(true);
+    try {
+      useLearningProfileStore.setState({
+        userPath: {
+          userId,
+          learningGoal: answers.goal!,
+          englishLevel: answers.level!,
+          dailyGoalMinutes: answers.dailyGoal!,
+        },
+      });
+
+      const result = await addLearningPath({
         learningGoal: answers.goal!,
         englishLevel: answers.level!,
         dailyGoalMinutes: answers.dailyGoal!,
+      });
+
+      if (result.error) {
+        notification({ status: "error", message: result.error });
+        return;
       }
-    });
-    router.push(ROUTES.ONBOARDING_ASSESSMENT);
-  }
+
+      router.replace(ROUTES.ONBOARDING_ASSESSMENT);
+    } catch {
+      notification({ status: "error", message: SERVER_ERROR_MESSAGES.UNEXPECTED_ERROR });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <form
@@ -144,11 +173,24 @@ export function OnboardingForm() {
 
         <button
           type="submit"
-          disabled={!isComplete}
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-[15px] font-semibold text-white shadow-primary transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-primary/40 disabled:shadow-none"
+          disabled={!isComplete || loading}
+          aria-busy={loading}
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 text-[15px] font-semibold text-white cursor-pointer shadow-primary transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-primary/40 disabled:shadow-none"
         >
-          Continue to Assessment
-          <ArrowRightIcon />
+          {loading ? (
+            <>
+              <span
+                aria-hidden="true"
+                className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+              />
+              Saving learning path…
+            </>
+          ) : (
+            <>
+              Continue to Assessment
+              <ArrowRightIcon />
+            </>
+          )}
         </button>
 
         <p className="mt-3 text-center text-[13px] text-text-secondary">

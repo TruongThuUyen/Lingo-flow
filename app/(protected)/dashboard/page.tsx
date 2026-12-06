@@ -6,8 +6,13 @@ export const instant = false;
 
 const DashBoard = async () => {
   const user = await getCurrentUserAction();
-  if (!user?.learningProfile?.onboardingCompletedAt) {
+  const profile = user?.learningProfile;
+  if (!profile?.englishLevel) {
     redirect(ROUTES.ONBOARDING);
+  }
+
+  if (!profile.onboardingCompletedAt) {
+    redirect(ROUTES.ONBOARDING_ASSESSMENT);
   }
 
   return (
